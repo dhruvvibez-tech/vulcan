@@ -1,0 +1,104 @@
+{
+  "entities": {
+    "WorkoutLog": {
+      "title": "Workout Log",
+      "description": "A single entry for an exercise in a workout",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "exerciseName": { "type": "string" },
+        "muscleGroup": { "type": "string" },
+        "weight": { "type": "number" },
+        "reps": { "type": "number" },
+        "sets": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "oneRepMax": { "type": "number" },
+        "volume": { "type": "number" }
+      },
+      "required": ["userId", "exerciseName", "weight", "reps", "sets", "timestamp"]
+    },
+    "BodyMetric": {
+      "title": "Body Metric",
+      "description": "User's physical measurements",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "weight": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "weight", "timestamp"]
+    },
+    "Split": {
+      "title": "Workout Split",
+      "description": "Custom muscle groups or splits",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "exerciseNames": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["userId", "name"]
+    },
+    "Routine": {
+      "title": "Workout Routine",
+      "description": "Saved templates of exercises",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "exercises": { 
+          "type": "array", 
+          "items": { 
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "muscleGroup": { "type": "string" },
+              "defaultWeight": { "type": "number" },
+              "defaultReps": { "type": "number" },
+              "defaultSets": { "type": "number" }
+            }
+          }
+        }
+      },
+      "required": ["userId", "name"]
+    },
+    "NutritionLog": {
+      "title": "Nutrition Log",
+      "description": "Daily food intake tracking",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "foodName": { "type": "string" },
+        "calories": { "type": "number" },
+        "protein": { "type": "number" },
+        "carbs": { "type": "number" },
+        "fat": { "type": "number" },
+        "description": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "foodName", "calories", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/logs/{logId}": {
+      "schema": "WorkoutLog",
+      "description": "Collection of all workout logs"
+    },
+    "/metrics/{metricId}": {
+      "schema": "BodyMetric",
+      "description": "Collection of body metrics"
+    },
+    "/splits/{splitId}": {
+      "schema": "Split",
+      "description": "Custom user splits"
+    },
+    "/routines/{routineId}": {
+      "schema": "Routine",
+      "description": "User workout templates"
+    },
+    "/nutrition/{logId}": {
+      "schema": "NutritionLog",
+      "description": "Collection of food logs"
+    }
+  }
+}
